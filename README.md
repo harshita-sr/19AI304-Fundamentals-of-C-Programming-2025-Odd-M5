@@ -39,7 +39,54 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Call by Value
+void swapValue(int a, int b)
+{
+    int temp;
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf("Inside swapValue: a = %d, b = %d\n", a, b);
+}
+
+// Call by Reference (using pointers)
+void swapReference(int *a, int *b)
+{
+    int temp;
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int x, y;
+
+    printf("Enter two integers: ");
+    scanf("%d %d", &x, &y);
+
+    printf("\nCall by Value:\n");
+    printf("Before swapping: x = %d, y = %d\n", x, y);
+
+    swapValue(x, y);
+
+    printf("After swapping: x = %d, y = %d\n", x, y);
+
+    printf("\nCall by Reference:\n");
+    printf("Before swapping: x = %d, y = %d\n", x, y);
+
+    swapReference(&x, &y);
+
+    printf("After swapping: x = %d, y = %d\n", x, y);
+
+    return 0;
+}
 # Output:
+<img width="470" height="377" alt="image" src="https://github.com/user-attachments/assets/620b5672-5139-4427-b52c-1b768a3c0be8" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +124,37 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int fibonacci(int n)
+{
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter the number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci Series: ");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", fibonacci(i));
+    }
+
+    return 0;
+}
 # Output:
+<img width="422" height="162" alt="image" src="https://github.com/user-attachments/assets/8de16422-e4dd-41f5-8ef0-902ed449781c" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +196,35 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+
+#include <stdio.h>
+
+void print(int n, int limit)
+{
+    if(n > limit)
+        return;
+
+    printf("%d ", n);
+    print(n + 2, limit);
+}
+
+int main()
+{
+    int l, u;
+
+    scanf("%d %d", &l, &u);
+
+    if(l % 2 != 0)
+        l++;
+
+    print(l, u);
+
+    return 0;
+}
+
 # Output:
+<img width="327" height="187" alt="image" src="https://github.com/user-attachments/assets/ace935b7-9de7-491c-9539-25af8ab18096" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +266,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, sum = 0;
+
+    scanf("%d", &n);
+
+    int *ptr = (int *)calloc(n, sizeof(int));
+
+    if(ptr == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for(int i = 0; i < n; i++)
+    {
+        scanf("%d", &ptr[i]);
+        sum = sum + ptr[i];
+    }
+
+    printf("Sum = %d", sum);
+
+    free(ptr);
+
+    return 0;
+}
+
 # Output:
+<img width="292" height="167" alt="image" src="https://github.com/user-attachments/assets/5a2076df-1c2f-4c32-97cd-5d8c80838087" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +335,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+void display(int arr[], int n)
+{
+    for(int i = 0; i < n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+}
+
+int main()
+{
+    int n;
+
+    scanf("%d", &n);
+
+    int arr[n];
+
+    for(int i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    display(arr, n);
+
+    return 0;
+}
+
 # Output:
+<img width="197" height="162" alt="image" src="https://github.com/user-attachments/assets/5a527740-4c68-49ae-9ea3-ca6bbffe8f6e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
